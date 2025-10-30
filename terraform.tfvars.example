@@ -1,0 +1,23 @@
+# Copy this file to terraform.tfvars and customize values
+
+# General Configuration
+aws_region   = "us-west-2"
+environment  = "dev"
+project_name = "wordpress-lamp"
+
+# Networking (ensure /24 CIDR)
+vpc_cidr           = "10.0.1.0/24"
+public_subnet_cidr = "10.0.1.0/26"
+
+# EC2 Configuration
+instance_type = "t3.micro"  # Free tier eligible
+key_name      = "your-key-pair-name"  # Replace with your key pair
+
+# Database Configuration
+db_name     = "wordpress"
+db_username = "wpuser"
+db_password = "your-secure-password-here"  # Use a strong password
+
+# Security (Restrict these CIDRs in production!)
+allowed_ssh_cidrs  = ["your.public.ip/32"]    # Your public IP
+allowed_http_cidrs = ["0.0.0.0/0"]            # All IPs for web access
